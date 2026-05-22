@@ -1,0 +1,16 @@
+{
+  "name": "azure-network-manager-demo",
+  "version": "1.0.0",
+  "description": "Azure Virtual Network Manager demo scenario",
+  "scripts": {
+    "portal-login": "node portal-login.js",
+    "capture-portal-screenshots": "node capture-portal-screenshots.js",
+    "capture-portal-screenshots-manual": "node capture-portal-screenshots-manual.js",
+    "screenshots": "node capture-screenshots.js"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "^1.60.0"
+  }
+}

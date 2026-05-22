@@ -1,0 +1,6 @@
+name: tdd-azd-azure-network-manager-demo
+metadata:
+  template: tddazd-azure-network-manager-demo@1.0.0
+infra:
+  provider: bicep
+  path: ./infra
