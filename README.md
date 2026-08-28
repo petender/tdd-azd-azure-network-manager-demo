@@ -35,6 +35,7 @@ azd up
 
 You will be prompted for:
 - **Environment name** — used for resource naming
+- **VM admin username** — local administrator account for the demo VMs
 - **VM admin password** — must meet Azure complexity requirements
 
 ## Cost Estimate

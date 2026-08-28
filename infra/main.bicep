@@ -13,7 +13,7 @@ param environmentName string
 param principalId string = ''
 
 @description('VM admin username')
-param vmAdminUsername string = 'azureadmin'
+param vmAdminUsername string
 
 @description('VM admin password')
 @secure()
