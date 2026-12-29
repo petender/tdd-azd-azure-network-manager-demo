@@ -32,8 +32,8 @@ param spokeProdWestSubnetId string
 var vmSize = 'Standard_B2s'
 var imageReference = {
   publisher: 'Canonical'
-  offer: '0001-com-ubuntu-server-jammy'
-  sku: '24_04-lts-gen2'
+  offer: 'ubuntu-24_04-lts'
+  sku: 'server'
   version: 'latest'
 }
 
