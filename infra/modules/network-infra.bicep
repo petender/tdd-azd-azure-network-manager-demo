@@ -7,9 +7,6 @@ param secondaryLocation string
 @description('Resource tags')
 param tags object
 
-@description('Environment name')
-param environmentName string
-
 // Hub VNet — eastus2
 resource hubVnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: 'vnet-hub-eastus2'

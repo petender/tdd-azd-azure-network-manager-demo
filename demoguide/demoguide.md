@@ -134,7 +134,7 @@ If most files have almost identical sizes, stop and rerun capture.
 
 ### Talking Points
 
-> "Dynamic membership uses Azure Policy conditions. Any VNet tagged with `NetworkGroup=shared-services` automatically joins this group. Deploy a new shared-services VNet, tag it correctly, and it's instantly part of your managed topology — zero manual peering required."
+> "Dynamic membership is simulated by static members in this template; create the Azure Policy assignment in the portal if you want live tag-based membership. Any VNet tagged with `NetworkGroup=shared-services` automatically joins this group. Deploy a new shared-services VNet, tag it correctly, and it's instantly part of your managed topology — zero manual peering required."
 
 > "This is powerful for landing zones: as new workloads get deployed, they automatically inherit the correct network topology and security policies."
 
@@ -182,7 +182,7 @@ If most files have almost identical sizes, stop and rerun capture.
 
 > "For shared services — think DNS, monitoring, identity — we want direct connectivity between all VNets without routing through a hub. A global mesh gives us that."
 
-> "The shared-services VNet in East US 2 and the one in West US 3 are directly connected. Latency-sensitive services like Active Directory replication benefit from this direct path."
+> "The shared-services VNet in East US 2 and the one in West US 3 are directly connected in the configuration. Live cross-region behavior requires committing/deploying the configurations; they are not automatically deployed by this template."
 
 ### Connectivity Validation (Live Demo)
 
@@ -291,7 +291,7 @@ ping 10.4.1.4 -c 3
 
 ### Talking Points
 
-> "AVNM uses a commit-based deployment model. You create configurations, then explicitly deploy them to specific regions. This gives you a staged rollout capability."
+> "AVNM uses a commit-based deployment model. This template creates the configurations but does not automate the regional commit/deployment operation. You create configurations, then explicitly deploy them to specific regions. This gives you a staged rollout capability."
 
 > "You can deploy the hub-spoke config to East US 2 first, validate it works, then extend to West US 3. If something goes wrong, you can roll back by deploying the previous configuration."
 
