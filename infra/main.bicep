@@ -9,15 +9,12 @@ param secondaryLocation string = 'westus3'
 @description('Environment name from azd')
 param environmentName string
 
-@description('Principal ID of the deploying user')
-param principalId string = ''
-
 @description('VM admin username')
 param vmAdminUsername string
 
-@description('VM admin password')
+@description('SSH public key for VM administrator access')
 @secure()
-param vmAdminPassword string
+param vmAdminPublicKey string
 
 var projectName = 'netmgr-demo'
 var tags = {
@@ -41,7 +38,6 @@ module networkInfra 'modules/network-infra.bicep' = {
     location: location
     secondaryLocation: secondaryLocation
     tags: tags
-    environmentName: environmentName
   }
 }
 
@@ -58,7 +54,6 @@ module networkManager 'modules/network-manager.bicep' = {
     spokeSharedWestVnetId: networkInfra.outputs.spokeSharedWestVnetId
     spokeProdWestVnetId: networkInfra.outputs.spokeProdWestVnetId
   }
-  dependsOn: [networkInfra]
 }
 
 module bastion 'modules/bastion.bicep' = {
@@ -79,7 +74,7 @@ module virtualMachines 'modules/virtual-machines.bicep' = {
     secondaryLocation: secondaryLocation
     tags: tags
     adminUsername: vmAdminUsername
-    adminPassword: vmAdminPassword
+    adminPublicKey: vmAdminPublicKey
     spokeProdEastSubnetId: networkInfra.outputs.spokeProdEastSubnetId
     spokeDevEastSubnetId: networkInfra.outputs.spokeDevEastSubnetId
     spokeSharedEastSubnetId: networkInfra.outputs.spokeSharedEastSubnetId

@@ -10,9 +10,9 @@ param tags object
 @description('VM admin username')
 param adminUsername string
 
-@description('VM admin password')
+@description('VM admin SSH public key')
 @secure()
-param adminPassword string
+param adminPublicKey string
 
 @description('Subnet ID for prod east spoke')
 param spokeProdEastSubnetId string
@@ -32,8 +32,8 @@ param spokeProdWestSubnetId string
 var vmSize = 'Standard_B2s'
 var imageReference = {
   publisher: 'Canonical'
-  offer: '0001-com-ubuntu-server-jammy'
-  sku: '22_04-lts-gen2'
+  offer: 'ubuntu-24_04-lts'
+  sku: 'server'
   version: 'latest'
 }
 
@@ -78,9 +78,16 @@ resource virtualMachines 'Microsoft.Compute/virtualMachines@2024-03-01' = [
       osProfile: {
         computerName: take(replace(vm.name, '-', ''), 15)
         adminUsername: adminUsername
-        adminPassword: adminPassword
         linuxConfiguration: {
-          disablePasswordAuthentication: false
+          disablePasswordAuthentication: true
+          ssh: {
+            publicKeys: [
+              {
+                path: '/home/${adminUsername}/.ssh/authorized_keys'
+                keyData: adminPublicKey
+              }
+            ]
+          }
         }
       }
       storageProfile: {

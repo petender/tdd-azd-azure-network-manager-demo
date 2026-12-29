@@ -11,8 +11,11 @@
     "secondaryLocation": {
       "value": "${AZURE_SECONDARY_LOCATION=westus3}"
     },
-    "principalId": {
-      "value": "${AZURE_PRINCIPAL_ID}"
+    "vmAdminUsername": {
+      "value": "azureadmin"
+    },
+    "vmAdminPublicKey": {
+      "value": "${AZURE_SSH_PUBLIC_KEY}"
     }
   }
 }

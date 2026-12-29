@@ -18,7 +18,7 @@ Azure Virtual Network Manager (AVNM) demo showcasing centralized network topolog
 | Spoke VNets | 5 spokes across eastus2 and westus3 (prod, dev, shared-services) |
 | Connectivity | Hub-spoke for prod/dev, global mesh for shared-services |
 | Security | AVNM admin rules override intentionally permissive NSGs |
-| Compute | 5x B2s Ubuntu VMs for connectivity testing |
+| Compute | 5x B2s Ubuntu 24.04 VMs for connectivity testing |
 
 ## Prerequisites
 
@@ -30,13 +30,14 @@ Azure Virtual Network Manager (AVNM) demo showcasing centralized network topolog
 
 ```bash
 azd init -t <this-repo-url>
+azd env set AZURE_SSH_PUBLIC_KEY "$(cat ~/.ssh/id_ed25519.pub)"
 azd up
 ```
 
 You will be prompted for:
 - **Environment name** — used for resource naming
 - **VM admin username** — local administrator account for the demo VMs
-- **VM admin password** — must meet Azure complexity requirements
+- **VM admin SSH public key** — must meet Azure complexity requirements
 
 ## Cost Estimate
 
